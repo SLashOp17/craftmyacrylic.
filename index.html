@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CraftMyAcrylic | Crafted with Love</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Custom acrylic nameplates, LED glow boards, gifts and decor. Crafted with love. Pan India shipping." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #05060a;
+      --bg-card: #0c0f18;
+      --accent: #18e0c4;
+      --accent-soft: rgba(24, 224, 196, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --error: #ef4444;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.55);
+      --radius-lg: 20px;
+      --radius-full: 999px;
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    /* Header / Nav */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(3,7,18,0.94), rgba(3,7,18,0.8), transparent);
+      border-bottom: 1px solid rgba(148,163,184,0.25);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: radial-gradient(circle at top left, var(--accent) 0, #020617 42%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-icon::after {
+      content: "";
+      position: absolute;
+      width: 120%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(248,250,252,0.8), transparent);
+      top: 36%;
+      transform: rotate(-15deg);
+    }
+
+    .logo-icon span {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-text-main {
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .logo-text-tagline {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: -2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148,163,184,0.55);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: radial-gradient(circle at top, rgba(24,224,196,0.12), rgba(15,23,42,0.9));
+    }
+
+    .nav-cta span {
+      font-size: 16px;
+    }
+
+    /* Mobile nav */
+    .nav-toggle {
+      display: none;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.95);
+      padding: 6px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      font-size: 16px;
+      margin-left: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 55px;
+        right: 12px;
+        padding: 12px;
+        border-radius: 16px;
+        background: rgba(3,7,18,0.98);
+        border: 1px solid rgba(148,163,184,0.35);
+        box-shadow: var(--shadow-soft);
+        gap: 10px;
+      }
+
+      .nav-links.mobile-open a {
+        font-size: 13px;
+      }
+    }
+
+    /* Layout helpers */
+
+    section {
+      padding: 56px 18px;
+    }
+
+    .inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.35);
+      background: rgba(15,23,42,0.9);
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+
+    .section-label-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 520px;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding-top: 70px;
+      padding-bottom: 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.35);
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+
+    .hero-eyebrow span {
+      font-size: 15px;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 5vw, 40px);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      max-width: 500px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: var(--radius-full);
+      padding: 10px 18px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, border-color 0.12s ease-out, background 0.12s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at top left, var(--accent) 0, #0b1722 60%);
+      color: #0b1120;
+      font-weight: 600;
+      box-shadow: 0 18px 35px rgba(15,118,110,0.55);
+    }
+
+    .btn-primary span {
+      font-size: 18px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 40px rgba(15,118,110,0.7);
+    }
+
+    .btn-ghost {
+      background: rgba(15,23,42,0.95);
+      border-color: rgba(148,163,184,0.7);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: rgba(15,23,42,1);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta span::before {
+      content: "•";
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #020617 0, #020617 34%, #020617 100%);
+      border-radius: 26px;
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(148,163,184,0.4);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      top: -40%;
+      right: -50%;
+      background: radial-gradient(circle at center, rgba(24,224,196,0.18), transparent 60%);
+      opacity: 0.6;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-card-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-preview {
+      border-radius: 18px;
+      border: 1px solid rgba(148,163,184,0.45);
+      padding: 18px 18px 16px;
+      background: radial-gradient(circle at top left, rgba(24,224,196,0.12), rgba(15,23,42,0.96));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-preview::after {
+      content: "";
+      position: absolute;
+      width: 130%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(248,250,252,0.85), transparent);
+      top: 32%;
+      transform: rotate(-12deg);
+      opacity: 0.9;
+    }
+
+    .hero-preview-brand {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: -2px;
+    }
+
+    .hero-preview-tag {
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero-preview-line {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-preview-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-preview-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.5);
+    }
+
+    .hero-floating {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-floating-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      background: rgba(15,23,42,0.95);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-floating-pill span {
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        max-width: 430px;
+        margin: 0 auto;
+      }
+
+      .hero {
+        padding-top: 64px;
+      }
+    }
+
+    /* Services / What we craft */
+
+    .cards-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(15,23,42,0.98));
+      border: 1px solid rgba(148,163,184,0.35);
+      padding: 16px 16px 14px;
+      box-shadow: 0 18px 30px rgba(0,0,0,0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(24,224,196,0.12), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      color: var(--accent);
+      background: rgba(15,23,42,0.98);
+    }
+
+    .card-tag span {
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    /* Why choose, process, etc. */
+
+    .cols-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: flex-start;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .cols-2 {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .list-item {
+      display: grid;
+      grid-template-columns: 26px minmax(0,1fr);
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .list-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      background: rgba(15,23,42,0.95);
+      color: var(--accent);
+    }
+
+    .list-title {
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 2px;
+      font-weight: 500;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-size: 11px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      border: 1px solid rgba(148,163,184,0.4);
+      color: var(--text-muted);
+      background: rgba(15,23,42,0.95);
+    }
+
+    /* Gallery (placeholder blocks) */
+
+    .gallery-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 150px;
+      background: radial-gradient(circle at top left, rgba(24,224,196,0.18), rgba(15,23,42,1));
+      border: 1px solid rgba(148,163,184,0.5);
+      display: flex;
+      align-items: flex-end;
+      padding: 10px 11px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .gallery-item span {
+      background: rgba(3,7,18,0.86);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    /* Pricing */
+
+    .pricing-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .pricing-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148,163,184,0.4);
+      background: linear-gradient(150deg, rgba(15,23,42,0.98), rgba(15,23,42,0.96));
+      padding: 16px 16px 14px;
+      box-shadow: 0 18px 30px rgba(0,0,0,0.55);
+    }
+
+    .pricing-title {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .pricing-price {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .pricing-note {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pricing-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    /* Testimonials */
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .testimonial {
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 12px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(15,23,42,0.98));
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .testimonial strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 768px) {
+      .testimonials {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    /* FAQ */
+
+    .faq-list {
+      margin-top: 18px;
+      display: grid;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .faq-item {
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,0.35);
+      padding: 10px 12px;
+      background: rgba(15,23,42,0.98);
+    }
+
+    .faq-q {
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 26px;
+      margin-top: 20px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148,163,184,0.4);
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      padding: 18px 16px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.6);
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 12px;
+      background: rgba(15,23,42,0.98);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(24,224,196,0.25);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .helper {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .contact-side {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .whatsapp-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(34,197,94,0.7);
+      background: rgba(22,163,74,0.08);
+      font-size: 11px;
+    }
+
+    .whatsapp-box strong {
+      color: #4ade80;
+    }
+
+    footer {
+      padding: 18px;
+      border-top: 1px solid rgba(148,163,184,0.3);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      background: rgba(3,7,18,0.98);
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header>
+    <div class="nav-inner">
+      <div class="logo-mark">
+        <div class="logo-icon">
+          <span>CM</span>
+        </div>
+        <div>
+          <div class="logo-text-main">CraftMyAcrylic</div>
+          <div class="logo-text-tagline">Crafted with Love</div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-links" id="navLinks">
+          <a href="#services">Work</a>
+          <a href="#why">Why us</a>
+          <a href="#business">For businesses</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <a
+        href="https://wa.me/91XXXXXXXXXX?text=Hi%20CraftMyAcrylic%2C%20I%20want%20a%20custom%20acrylic%20piece."
+        class="nav-cta"
+        target="_blank"
+        rel="noopener"
+      >
+        <span>??</span> WhatsApp quote
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button">
+        Menu <span>?</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="inner hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span>?</span>
+          Custom acrylic pieces for homes, brands & creators
+        </div>
+
+        <h1 class="hero-title">
+          Acrylic boards, nameplates & gifts
+          <span class="hero-highlight">crafted with love.</span>
+        </h1>
+
+        <p class="hero-sub">
+          We design and craft custom acrylic nameplates, LED glow boards, couple frames and decor pieces
+          that actually feel premium in hand and look great on camera.
+        </p>
+
+        <div class="hero-ctas">
+          <a
+            href="https://wa.me/91XXXXXXXXXX?text=Hi%20CraftMyAcrylic%2C%20I%20want%20to%20place%20a%20custom%20order."
+            class="btn-primary"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>?</span> Get custom quote
+          </a>
+          <a href="#contact" class="btn-ghost">Send order details</a>
+        </div>
+
+        <div class="hero-meta">
+          <span>Pan India shipping</span>
+          <span>Perfect for gifting & branding</span>
+          <span>Preview before we craft</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <div class="hero-card-header">
+            <div>
+              <div class="hero-card-title">Sample board preview</div>
+              <div style="font-size:10px;color:var(--text-muted);">
+                This is how your custom acrylic piece can look.
+              </div>
+            </div>
+            <div class="hero-card-pill">
+              <span>?</span> LED Glow mode
+            </div>
+          </div>
+
+          <div class="hero-preview">
+            <div class="hero-preview-brand">Studio Sakshi</div>
+            <div class="hero-preview-tag">Custom LED Acrylic Board</div>
+            <div class="hero-preview-line">
+              Minimal logo, soft teal glow & clean finish – perfect for creators, studios and cafés.
+            </div>
+            <div class="hero-preview-footer">
+              <span class="hero-preview-pill">Name / Logo / Quote</span>
+              <span>Made by CraftMyAcrylic</span>
+            </div>
+          </div>
+
+          <div class="hero-floating">
+            <div class="hero-floating-pill">
+              <span>??</span> Safe, gift-ready packing
+            </div>
+            <div style="font-size:10px;">Send your reference on WhatsApp, we’ll turn it into acrylic.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we craft -->
+  <section id="services">
+    <div class="inner">
+      <div class="section-label">
+        <span class="section-label-dot"></span>
+        What we craft
+      </div>
+      <h2 class="section-title">Custom acrylic pieces that stand out.</h2>
+      <p class="section-sub">
+        Tell us the name, logo, quote or idea. We’ll suggest sizes, finishes and options that fit your vibe & budget.
+      </p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">Acrylic Nameplates</div>
+          <div class="card-sub">For homes, offices and rooms. Clean fonts, icons & modern layouts.</div>
+          <div class="card-tag"><span>??</span> Entry nameplates</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">LED Glow Boards</div>
+          <div class="card-sub">Neon-style acrylic boards for rooms, studios, cafés and salons.</div>
+          <div class="card-tag"><span>??</span> Camera-friendly glow</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Couple & Gift Frames</div>
+          <div class="card-sub">Birthdays, anniversaries, weddings and best-friend gifts.</div>
+          <div class="card-tag"><span>??</span> Made for gifting</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Shop & Brand Boards</div>
+          <div class="card-sub">Logo boards for shops, pop-ups, events, kiosks and stalls.</div>
+          <div class="card-tag"><span>??</span> Brand presence</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Keychains & Minis</div>
+          <div class="card-sub">Custom keychains, tags and mini plates – great for hampers.</div>
+          <div class="card-tag"><span>??</span> Bulk-friendly</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Event & Decor Props</div>
+          <div class="card-sub">Welcome boards, table tags, cake toppers and more.</div>
+          <div class="card-tag"><span>??</span> Event ready</div>
+        </div>
+      </div>
+
+      <p class="helper" style="margin-top:12px;">
+        Have a custom idea? Send a reference photo or Pinterest link on WhatsApp and we’ll suggest what’s possible.
+      </p>
+    </div>
+  </section>
+
+  <!-- Why choose us + Process -->
+  <section id="why">
+    <div class="inner cols-2">
+      <div>
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          Why CraftMyAcrylic
+        </div>
+        <h2 class="section-title">Not just pretty – actually well-finished.</h2>
+        <p class="section-sub">
+          People gift our pieces, display them in their homes and use them as brand identity. So the finish has to feel premium,
+          not cheap or flimsy.
+        </p>
+
+        <div class="list">
+          <div class="list-item">
+            <div class="list-icon">??</div>
+            <div>
+              <div class="list-title">Custom from the first line</div>
+              <div>We start with your idea – not a random template. Fonts, colours and layout are tuned for you.</div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div class="list-icon">?</div>
+            <div>
+              <div class="list-title">Clean cuts, smooth edges</div>
+              <div>We care about polish – alignment, spacing and glow look good even up close.</div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div class="list-icon">??</div>
+            <div>
+              <div class="list-title">Gift-ready packaging</div>
+              <div>Bubble-wrap + safe boxing so it reaches you intact and ready to gift or mount.</div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div class="list-icon">??</div>
+            <div>
+              <div class="list-title">Pan India shipping</div>
+              <div>We ship across India with tracking shared over WhatsApp.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          How it works
+        </div>
+        <h2 class="section-title">Simple 4-step process.</h2>
+        <div class="list">
+          <div class="list-item">
+            <div class="list-icon">1</div>
+            <div>
+              <div class="list-title">Share your idea</div>
+              <div>Send us names, logo, size idea, reference pics or just the occasion.</div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div class="list-icon">2</div>
+            <div>
+              <div class="list-title">Get a preview</div>
+              <div>We share digital mockups and options according to your budget.</div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div class="list-icon">3</div>
+            <div>
+              <div class="list-title">We craft your piece</div>
+              <div>Once you approve and pay, we start crafting, finishing and testing.</div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div class="list-icon">4</div>
+            <div>
+              <div class="list-title">Packed & shipped</div>
+              <div>We ship and share tracking; you just unbox, place and click pictures.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pill-row">
+          <div class="pill">Preview before making</div>
+          <div class="pill">Support over WhatsApp</div>
+          <div class="pill">Ideal for last-minute gifts</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="inner">
+      <div class="section-label">
+        <span class="section-label-dot"></span>
+        Gallery
+      </div>
+      <h2 class="section-title">A quick look at recent pieces.</h2>
+      <p class="section-sub">
+        Replace these placeholders with your real photos – nameplates, LED boards, couple frames, shop signs and event decor.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item"><span>Home nameplate – minimal</span></div>
+        <div class="gallery-item"><span>LED glow board for creator room</span></div>
+        <div class="gallery-item"><span>Couple anniversary frame</span></div>
+        <div class="gallery-item"><span>Café logo acrylic board</span></div>
+        <div class="gallery-item"><span>Salon mirror quote plate</span></div>
+        <div class="gallery-item"><span>Keychains & tags set</span></div>
+      </div>
+
+      <p class="helper" style="margin-top:12px;">
+        When the site is live, just swap these blocks with actual images of your work.
+      </p>
+    </div>
+  </section>
+
+  <!-- For businesses -->
+  <section id="business">
+    <div class="inner cols-2">
+      <div>
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          For businesses & creators
+        </div>
+        <h2 class="section-title">Make your space match your brand.</h2>
+        <p class="section-sub">
+          We work with cafés, salons, studios, small brands and creators who want their space and content to look as good as
+          their product.
+        </p>
+
+        <div class="list">
+          <div class="list-item">
+            <div class="list-icon">?</div>
+            <div>
+              <div class="list-title">Cafés & restaurants</div>
+              <div>Menu boards, logo plates, table numbers and counter signs that photograph well.</div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div class="list-icon">?????</div>
+            <div>
+              <div class="list-title">Salons & studios</div>
+              <div>Service list boards, logo plates, mirror quotes and reception boards.</div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div class="list-icon">???</div>
+            <div>
+              <div class="list-title">Retail & boutiques</div>
+              <div>Shop nameboards, price tags, display stands and collection highlight boards.</div>
+            </div>
+          </div>
+
+          <div class="list-item">
+            <div class="list-icon">??</div>
+            <div>
+              <div class="list-title">Creators & influencers</div>
+              <div>Room name boards, logo plates, “On Air” signs and background props for reels.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div style="font-size:13px;font-weight:500;margin-bottom:6px;">Bulk & recurring orders</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+          Need 5+ pieces or regular acrylic work for your brand or studio? Ask for our business pricing deck.
+        </div>
+        <a
+          href="https://wa.me/91XXXXXXXXXX?text=Hi%20CraftMyAcrylic%2C%20I%20want%20acrylic%20boards%20for%20my%20business."
+          class="btn-primary"
+          target="_blank"
+          rel="noopener"
+          style="width:100%;justify-content:center;margin-bottom:8px;"
+        >
+          <span>??</span> Request business pricing
+        </a>
+        <div class="helper">
+          Share your brand type, city and what kind of boards you’re thinking about – we’ll reply with ideas & ranges.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="inner">
+      <div class="section-label">
+        <span class="section-label-dot"></span>
+        Price guide
+      </div>
+      <h2 class="section-title">Starting ranges for popular pieces.</h2>
+      <p class="section-sub">
+        Final cost depends on size, thickness, colour layers, LED and design complexity. This is just to give you a sense of
+        budget.
+      </p>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-title">Acrylic nameplates</div>
+          <div class="pricing-price">from ?799</div>
+          <div class="pricing-note">For compact home / room plates. Larger sizes are priced accordingly.</div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-title">LED & glow boards</div>
+          <div class="pricing-price">from ?1,699</div>
+          <div class="pricing-note">Ideal for rooms, studios & cafés that need a standout glow element.</div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-title">Couple / gifting frames</div>
+          <div class="pricing-price">from ?999</div>
+          <div class="pricing-note">Perfect for birthdays, anniversaries and special occasions.</div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-title">Keychains & minis</div>
+          <div class="pricing-price">from ?149</div>
+          <div class="pricing-note">Per piece – bulk & hamper pricing available for 10+ units.</div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-title">Shop & brand boards</div>
+          <div class="pricing-price">from ?2,499</div>
+          <div class="pricing-note">For boutique stores, counters, booths and pop-ups.</div>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-title">Custom ideas</div>
+          <div class="pricing-price">on request</div>
+          <div class="pricing-note">Share your idea; we’ll suggest options for different budgets.</div>
+        </div>
+      </div>
+
+      <div class="helper" style="margin-top:12px;">
+        For an exact quote, simply send size, type (nameplate / LED / gift / shop board) and a rough budget on WhatsApp.
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials & FAQ -->
+  <section>
+    <div class="inner cols-2">
+      <div>
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          Feedback
+        </div>
+        <h2 class="section-title">What clients usually say.</h2>
+
+        <div class="testimonials">
+          <div class="testimonial">
+            “Loved the finish and packing. The nameplate looked even better than the mockup and everyone clicked pictures.”
+            <strong>Riya – Mumbai</strong>
+          </div>
+          <div class="testimonial">
+            “We got LED boards for our studio. The glow looks sick on camera and instantly leveled up our background.”
+            <strong>Aakash – Content creator</strong>
+          </div>
+        </div>
+
+        <p class="helper" style="margin-top:10px;">
+          Replace these with your real screenshots / reviews as you start delivering orders.
+        </p>
+      </div>
+
+      <div>
+        <div class="section-label">
+          <span class="section-label-dot"></span>
+          FAQ
+        </div>
+        <h2 class="section-title">Common questions.</h2>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q">How long does it take to make my order?</div>
+            <div>Usually 3–5 working days for crafting, plus shipping time depending on your city and courier.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Will I see the design before you make it?</div>
+            <div>Yes. We always share a digital preview for approval before we start production.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Do you take urgent or last-minute orders?</div>
+            <div>
+              For birthdays and anniversaries, message us with your date. If our schedule allows, we’ll try to fast-track it.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">How do payments work?</div>
+            <div>We share your order summary and payment details over WhatsApp. Work starts after advance/payment confirmation.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Do you offer reseller / bulk pricing?</div>
+            <div>Yes. For 10+ pieces or recurring orders, we can discuss special pricing and packaging.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / lead form -->
+  <section id="contact">
+    <div class="inner">
+      <div class="section-label">
+        <span class="section-label-dot"></span>
+        Contact
+      </div>
+      <h2 class="section-title">Tell us what you want to craft.</h2>
+      <p class="section-sub">
+        Share a few details and we’ll reply with ideas, sizes and pricing. You can also directly message us on WhatsApp.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div style="font-size:13px;font-weight:500;">Project enquiry form</div>
+          <form onsubmit="event.preventDefault(); alert('This is a static demo form. Connect it to Formspree / Netlify Forms / your backend to receive submissions.');">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" required />
+            </div>
+
+            <div>
+              <label for="city">City</label>
+              <input id="city" type="text" placeholder="Your city" />
+            </div>
+
+            <div>
+              <label for="phone">WhatsApp number</label>
+              <input id="phone" type="tel" placeholder="+91-" />
+            </div>
+
+            <div>
+              <label for="type">What do you want made?</label>
+              <select id="type">
+                <option value="">Select type</option>
+                <option>Nameplate</option>
+                <option>LED / glow board</option>
+                <option>Gift / couple frame</option>
+                <option>Shop / brand board</option>
+                <option>Keychains / minis</option>
+                <option>Other custom idea</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="budget">Approx budget range (optional)</label>
+              <input id="budget" type="text" placeholder="e.g. ?1,000 – ?3,000" />
+            </div>
+
+            <div>
+              <label for="message">Describe your idea or share text / logo</label>
+              <textarea id="message" placeholder="Add names, logo, size idea or occasion (birthday, anniversary, studio, café, etc.)"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="justify-content:center;">
+              <span>??</span> Submit enquiry
+            </button>
+
+            <div class="helper">
+              Tip: You can copy-paste this info into WhatsApp as well if that’s easier.
+            </div>
+          </form>
+        </div>
+
+        <div class="contact-side">
+          <div style="font-size:13px;font-weight:500;margin-bottom:6px;">Prefer WhatsApp?</div>
+          <div>
+            That’s the fastest way to get a quote, see previews and track your order.
+          </div>
+
+          <div class="whatsapp-box">
+            <div style="margin-bottom:6px;">
+              Message us on <strong>WhatsApp</strong> with:
+            </div>
+            <ul style="padding-left:16px;margin-bottom:6px;">
+              <li>What you want (nameplate / LED / gift / shop board)</li>
+              <li>Names / logo / text</li>
+              <li>Rough size idea & budget</li>
+              <li>Any reference pics (optional)</li>
+            </ul>
+            <a
+              href="https://wa.me/91XXXXXXXXXX?text=Hi%20CraftMyAcrylic%2C%20I%20want%20to%20order%20a%20custom%20acrylic%20piece."
+              class="btn-primary"
+              target="_blank"
+              rel="noopener"
+              style="width:100%;justify-content:center;margin-top:4px;"
+            >
+              <span>??</span> Chat on WhatsApp
+            </a>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div style="font-size:13px;font-weight:500;margin-bottom:4px;">Business hours</div>
+            <div class="helper">You can message anytime; we usually reply within the day during working hours.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span>CraftMyAcrylic</span> — Crafted with Love. Pan India shipping.
+  </footer>
+
+</div>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  navToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("mobile-open");
+  });
+
+  // Close mobile menu when clicking a link
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("mobile-open");
+    });
+  });
+</script>
+</body>
+</html>
